@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f7">
+  <meta name="description" content="Explore healthcare careers, compare education timelines, and discover approximate U.S. salaries.">
+  <title>Carepath — Find your place in healthcare</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff1f7;
+      --white: rgba(255, 250, 253, .68);
+      --ink: #472235;
+      --muted: #896b7d;
+      --line: #f1d8e5;
+      --teal: #e65b99;
+      --teal-dark: #b72c70;
+      --mint: #ffe2ef;
+      --coral: #ffc1d8;
+      --lavender: #f1dcff;
+      --yellow: #ffe89e;
+      --shadow: 0 18px 50px rgba(177, 50, 109, .16);
+      --jelly: linear-gradient(145deg, rgba(255, 255, 255, .9) 0%, rgba(255, 167, 206, .64) 44%, rgba(218, 61, 131, .78) 100%);
+      font-family: "Aptos", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(255, 183, 214, .42), transparent 34%),
+        radial-gradient(ellipse at 88% 32%, rgba(246, 190, 224, .32), transparent 29%),
+        var(--paper);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(183, 44, 112, .12);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.7px;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: white;
+      background: var(--jelly);
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, .85), inset 0 -4px 8px rgba(177, 35, 101, .12), 0 5px 12px rgba(183, 44, 112, .2);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 345px;
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      align-items: center;
+      gap: 40px;
+      padding: 46px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 670;
+      letter-spacing: -4px;
+      line-height: 1.03;
+    }
+
+    h1 em {
+      color: var(--teal);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin: 19px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-art {
+      position: relative;
+      width: 230px;
+      height: 220px;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+    }
+
+    .art-cross {
+      z-index: 1;
+      width: 67px;
+      height: 67px;
+      display: grid;
+      place-items: center;
+      border-radius: 21px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      color: white;
+      background: var(--jelly);
+      box-shadow: inset 0 3px 4px rgba(255, 255, 255, .78), inset 0 -7px 12px rgba(177, 35, 101, .16), 0 13px 28px rgba(210, 63, 131, .27);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      font-size: 46px;
+      font-weight: 300;
+      line-height: 1;
+      text-shadow: 0 2px 3px rgba(139, 34, 83, .23);
+      transform: rotate(-6deg);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .stat { min-width: 0; }
+    .stat strong { display: block; font-size: 20px; letter-spacing: -.6px; }
+    .stat span { display: block; color: var(--muted); font-size: 12px; }
+    .stat-divider { width: 1px; height: 25px; background: var(--line); }
+
+    .explore {
+      padding: 30px 0 76px;
+      border-top: 1px solid rgba(183, 44, 112, .12);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 23px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 680;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .results-count {
+      padding: 6px 10px;
+      border-radius: 20px;
+      color: var(--teal-dark);
+      background: var(--mint);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 21px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 370px;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      color: var(--muted);
+      font-size: 16px;
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 15px 0 41px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      background: rgba(255, 250, 253, .5);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(230, 91, 153, .14);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-button {
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+
+    .filter-button:hover { border-color: var(--teal); }
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--teal-dark);
+      color: white;
+      background: var(--teal-dark);
+    }
+
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .career-card {
+      min-height: 237px;
+      display: flex;
+      flex-direction: column;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(255, 220, 237, .42));
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, .9), 0 8px 24px rgba(177, 50, 109, .045);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+
+    .career-card:hover {
+      transform: translateY(-3px);
+      border-color: #e8a9c5;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .career-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 13px;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, .9), inset 0 -3px 6px rgba(183, 44, 112, .1);
+      font-size: 21px;
+    }
+
+    .icon-mint { background: linear-gradient(145deg, rgba(255, 255, 255, .84), rgba(255, 171, 210, .65)); }
+    .icon-peach { background: linear-gradient(145deg, rgba(255, 244, 248, .88), rgba(255, 150, 191, .65)); }
+    .icon-lavender { background: linear-gradient(145deg, rgba(255, 255, 255, .84), rgba(224, 184, 255, .66)); }
+    .icon-yellow { background: linear-gradient(145deg, rgba(255, 255, 255, .84), rgba(255, 225, 148, .66)); }
+
+    .category {
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: var(--muted);
+      background: rgba(255, 230, 241, .58);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .career-card h3 {
+      margin: 13px 0 5px;
+      font-size: 17px;
+      letter-spacing: -.35px;
+    }
+
+    .career-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 17px;
+    }
+
+    .metric {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .metric-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .metric-value {
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.25px;
+    }
+
+    .metric-value.salary { color: var(--teal-dark); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      border: 1px dashed #e5a6c1;
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .fine-print {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .site-footer {
+      padding: 20px 0 28px;
+      border-top: 1px solid rgba(183, 44, 112, .12);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr 210px; gap: 15px; }
+      .hero-art { width: 190px; height: 150px; }
+      .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .search-wrap { max-width: none; width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell { width: min(100% - 32px, 440px); }
+      .site-header { height: 66px; }
+      .header-note { max-width: 145px; text-align: right; font-size: 11px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding: 43px 0 36px; }
+      h1 { max-width: 450px; font-size: clamp(43px, 12vw, 58px); letter-spacing: -3px; }
+      .hero-copy { font-size: 14px; }
+      .hero-art { width: 100%; height: 90px; justify-self: start; }
+      .art-cross { width: 58px; height: 58px; font-size: 40px; }
+      .stats { gap: 15px; margin-top: 22px; }
+      .stat { display: block; }
+      .stat strong { display: block; font-size: 18px; }
+      .stat span { font-size: 10px; }
+      .stat-divider { height: 29px; }
+      .explore { padding: 25px 0 50px; }
+      .section-heading { align-items: flex-start; }
+      h2 { font-size: 23px; }
+      .section-heading p { max-width: 260px; }
+      .career-grid { grid-template-columns: 1fr; }
+      .career-card { min-height: 220px; }
+      .filter-group { gap: 6px; }
+      .filter-button { min-height: 35px; padding: 0 10px; font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header page-shell">
+    <a class="brand" href="#" aria-label="Carepath home">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      carepath
+    </a>
+    <span class="header-note">A clearer path to a healthcare career</span>
+  </header>
+
+  <main>
+    <section class="hero page-shell" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Your future, in focus</p>
+        <h1 id="hero-title">A career that<br>cares <em>back.</em></h1>
+        <p class="hero-copy">Healthcare has a place for every kind of curious. Find a path that fits your interests, your timeline, and the life you want to build.</p>
+        <div class="stats" aria-label="Career collection summary">
+          <div class="stat"><strong id="total-careers">18</strong><span>career paths</span></div>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <div class="stat"><strong>1–15 yrs</strong><span>typical study time</span></div>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <div class="stat"><strong>$60k+</strong><span>estimated annual pay</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-cross">+</span>
+      </div>
+    </section>
+
+    <section class="explore" id="careers" aria-labelledby="careers-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <h2 id="careers-title">Explore the possibilities</h2>
+            <p>Compare what you’ll study and what you could earn.</p>
+          </div>
+          <span class="results-count" id="results-count" aria-live="polite">18 paths</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="sr-only">Search healthcare careers</span>
+            <input class="search-input" id="career-search" type="search" placeholder="Search careers or interests…" autocomplete="off">
+          </label>
+          <div class="filter-group" role="group" aria-label="Filter by education time">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All paths</button>
+            <button class="filter-button" type="button" data-filter="short" aria-pressed="false">2–4 years</button>
+            <button class="filter-button" type="button" data-filter="medium" aria-pressed="false">5–8 years</button>
+            <button class="filter-button" type="button" data-filter="long" aria-pressed="false">9+ years</button>
+          </div>
+        </div>
+
+        <div class="career-grid" id="career-grid" aria-live="polite"></div>
+        <p class="fine-print"><strong>A note on the numbers:</strong> Education time is a typical estimate after high school and can vary by program, prerequisites, and location. U.S. salary figures are approximate annual ranges based on recent national labor-market data; actual pay varies with experience, specialty, employer, and region. They are for exploration, not a guarantee or financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell">Carepath · Explore with curiosity. Choose with confidence.</div>
+  </footer>
+
+  <script>
+    const careers = [
+      {
+        title: "Registered Nurse",
+        category: "Nursing",
+        icon: "♡",
+        iconColor: "icon-peach",
+        description: "Care for patients directly, coordinate treatment, and work with a team in hospitals, clinics, and communities.",
+        education: "2–4 years",
+        salary: "$70k–$110k",
+        years: 2,
+        keywords: "people patient bedside care hospital compassion"
+      },
+      {
+        title: "Physician Assistant",
+        category: "Clinical care",
+        icon: "✚",
+        iconColor: "icon-mint",
+        description: "Examine patients, diagnose conditions, and help develop treatment plans alongside physicians.",
+        education: "6–7 years",
+        salary: "$110k–$160k",
+        years: 6,
+        keywords: "diagnosis teamwork medicine patients"
+      },
+      {
+        title: "Nurse Practitioner",
+        category: "Nursing",
+        icon: "✳",
+        iconColor: "icon-lavender",
+        description: "Provide advanced care, assess health concerns, and in many states prescribe medication.",
+        education: "6–8 years",
+        salary: "$100k–$160k",
+        years: 6,
+        keywords: "primary care nursing diagnosis prescribe"
+      },
+      {
+        title: "Physician",
+        category: "Medicine",
+        icon: "✚",
+        iconColor: "icon-yellow",
+        description: "Diagnose and treat illness, guide patient care, and pursue a specialty such as family medicine or surgery.",
+        education: "11–15 years",
+        salary: "$180k–$350k+",
+        years: 11,
+        keywords: "doctor specialist surgery research diagnosis"
+      },
+      {
+        title: "Physical Therapist",
+        category: "Rehabilitation",
+        icon: "↗",
+        iconColor: "icon-peach",
+        description: "Help people regain movement, manage pain, and build strength after injury or illness.",
+        education: "7 years",
+        salary: "$75k–$120k",
+        years: 7,
+        keywords: "movement exercise sports recovery mobility"
+      },
+      {
+        title: "Pharmacist",
+        category: "Pharmacy",
+        icon: "✣",
+        iconColor: "icon-mint",
+        description: "Make medication safer by advising patients and care teams on prescriptions and treatment.",
+        education: "6–8 years",
+        salary: "$110k–$160k",
+        years: 6,
+        keywords: "medicine chemistry prescriptions medication"
+      },
+      {
+        title: "Dentist",
+        category: "Dental care",
+        icon: "⌣",
+        iconColor: "icon-yellow",
+        description: "Protect oral health through preventive care, diagnosis, and treatments for teeth and gums.",
+        education: "8 years",
+        salary: "$130k–$220k+",
+        years: 8,
+        keywords: "teeth oral health hands-on science"
+      },
+      {
+        title: "Clinical Psychologist",
+        category: "Mental health",
+        icon: "◎",
+        iconColor: "icon-lavender",
+        description: "Support mental health through psychological assessment, therapy, and evidence-based care.",
+        education: "8–12 years",
+        salary: "$70k–$130k",
+        years: 8,
+        keywords: "therapy listening behavior counseling mental"
+      },
+      {
+        title: "Medical Laboratory Scientist",
+        category: "Diagnostics",
+        icon: "⌬",
+        iconColor: "icon-mint",
+        description: "Analyze blood, tissue, and other samples to help care teams detect and understand disease.",
+        education: "4 years",
+        salary: "$60k–$100k",
+        years: 4,
+        keywords: "lab science biology samples testing research"
+      },
+      {
+        title: "Occupational Therapist",
+        category: "Rehabilitation",
+        icon: "↗",
+        iconColor: "icon-peach",
+        description: "Help people build skills for everyday life after an injury, illness, or change in ability.",
+        education: "6–7 years",
+        salary: "$70k–$110k",
+        years: 6,
+        keywords: "daily living independence recovery hands-on"
+      },
+      {
+        title: "Radiologic Technologist",
+        category: "Diagnostics",
+        icon: "◎",
+        iconColor: "icon-lavender",
+        description: "Use imaging equipment such as X-ray machines to help clinicians diagnose injuries and illness.",
+        education: "2–4 years",
+        salary: "$55k–$90k",
+        years: 2,
+        keywords: "x-ray imaging technology anatomy"
+      },
+      {
+        title: "Respiratory Therapist",
+        category: "Clinical care",
+        icon: "♡",
+        iconColor: "icon-mint",
+        description: "Care for people with breathing problems and help manage respiratory treatments and equipment.",
+        education: "2–4 years",
+        salary: "$60k–$100k",
+        years: 2,
+        keywords: "lungs breathing hospital patient care"
+      },
+      {
+        title: "Diagnostic Medical Sonographer",
+        category: "Diagnostics",
+        icon: "⌬",
+        iconColor: "icon-yellow",
+        description: "Use ultrasound equipment to create images that help care teams assess health conditions.",
+        education: "2–4 years",
+        salary: "$65k–$105k",
+        years: 2,
+        keywords: "ultrasound imaging technology pregnancy"
+      },
+      {
+        title: "Speech-Language Pathologist",
+        category: "Rehabilitation",
+        icon: "◖",
+        iconColor: "icon-lavender",
+        description: "Help people improve communication and swallowing through evaluation and personalized therapy.",
+        education: "6–7 years",
+        salary: "$65k–$110k",
+        years: 6,
+        keywords: "speech language communication therapy children"
+      },
+      {
+        title: "Registered Dietitian",
+        category: "Nutrition",
+        icon: "✳",
+        iconColor: "icon-mint",
+        description: "Use nutrition science to help people make food choices that support their health and goals.",
+        education: "4–5 years",
+        salary: "$60k–$100k",
+        years: 4,
+        keywords: "food nutrition health science wellness"
+      },
+      {
+        title: "Optometrist",
+        category: "Vision care",
+        icon: "◎",
+        iconColor: "icon-peach",
+        description: "Check vision, diagnose common eye conditions, and prescribe glasses or contact lenses.",
+        education: "8 years",
+        salary: "$110k–$180k",
+        years: 8,
+        keywords: "eyes vision glasses optometry"
+      },
+      {
+        title: "Paramedic",
+        category: "Emergency care",
+        icon: "✚",
+        iconColor: "icon-yellow",
+        description: "Provide urgent medical care and transport patients as part of an emergency response team.",
+        education: "1–2 years",
+        salary: "$40k–$75k",
+        years: 1,
+        keywords: "ambulance emergency first responder fast-paced"
+      },
+      {
+        title: "Medical Assistant",
+        category: "Clinical care",
+        icon: "♡",
+        iconColor: "icon-peach",
+        description: "Support clinic visits by helping with routine patient care and day-to-day medical office tasks.",
+        education: "1–2 years",
+        salary: "$35k–$55k",
+        years: 1,
+        keywords: "clinic entry-level patient office"
+      }
+    ];
+
+    const grid = document.querySelector("#career-grid");
+    const searchInput = document.querySelector("#career-search");
+    const filterButtons = [...document.querySelectorAll(".filter-button")];
+    const resultsCount = document.querySelector("#results-count");
+    let activeFilter = "all";
+
+    function matchesFilter(career) {
+      if (activeFilter === "short") return career.years <= 4;
+      if (activeFilter === "medium") return career.years >= 5 && career.years <= 8;
+      if (activeFilter === "long") return career.years >= 9;
+      return true;
+    }
+
+    function renderCareers() {
+      const query = searchInput.value.trim().toLowerCase();
+      const visibleCareers = careers.filter((career) => {
+        const searchableText = `${career.title} ${career.category} ${career.description} ${career.keywords}`.toLowerCase();
+        return matchesFilter(career) && searchableText.includes(query);
+      });
+
+      resultsCount.textContent = `${visibleCareers.length} ${visibleCareers.length === 1 ? "path" : "paths"}`;
+
+      if (visibleCareers.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><strong>No paths found just yet.</strong>Try a different search or choose another time range.</div>';
+        return;
+      }
+
+      grid.innerHTML = visibleCareers.map((career) => `
+        <article class="career-card">
+          <div class="card-top">
+            <span class="career-icon ${career.iconColor}" aria-hidden="true">${career.icon}</span>
+            <span class="category">${career.category}</span>
+          </div>
+          <h3>${career.title}</h3>
+          <p>${career.description}</p>
+          <div class="card-metrics">
+            <div class="metric">
+              <span class="metric-label">Education</span>
+              <span class="metric-value">${career.education}</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Est. U.S. salary / yr</span>
+              <span class="metric-value salary">${career.salary}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderCareers);
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        renderCareers();
+      });
+    });
+
+    document.querySelector("#total-careers").textContent = careers.length;
+    renderCareers();
+  </script>
+</body>
+</html>
