@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Korah Code Intro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --paper: #fff1f7;
-      --pink: linear-gradient(145deg, rgba(255, 255, 255, .9) 0%, rgba(255, 167, 206, .64) 44%, rgba(218, 61, 131, .78) 100%);
-      font-family: "Aptos", "Segoe UI", sans-serif;
+      --pink: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(255, 156, 202, .78) 55%, rgba(218, 61, 131, .88));
+      font-family: "Nunito", "Segoe UI", sans-serif;
     }
 
     * {
@@ -22,42 +25,52 @@
       margin: 0;
       background:
         radial-gradient(ellipse at 12% 10%, rgba(255, 183, 214, .42), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(235, 190, 245, .32), transparent 30%),
         var(--paper);
     }
 
     .hero-art {
       position: relative;
-      width: 230px;
-      height: 220px;
+      display: grid;
+      width: 150px;
+      height: 150px;
+      place-items: center;
     }
 
     .art-cross {
-      position: absolute;
-      top: 50%;
-      left: 50%;
+      position: relative;
       display: grid;
-      width: 67px;
-      height: 67px;
+      width: 120px;
+      height: 120px;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, .82);
-      border-radius: 21px;
-      color: white;
-      background: var(--pink);
-      box-shadow: inset 0 3px 4px rgba(255, 255, 255, .78), inset 0 -7px 12px rgba(177, 35, 101, .16), 0 13px 28px rgba(210, 63, 131, .27);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      font-size: 46px;
-      font-weight: 300;
+      color: #e64f96;
+      font-size: 108px;
+      font-weight: 900;
       line-height: 1;
-      text-shadow: 0 2px 3px rgba(139, 34, 83, .23);
-      transform: rotate(-6deg);
-      transform: translate(-50%, -50%);
+      text-shadow: 0 -2px 0 rgba(255, 255, 255, .94), 0 3px 0 #f7a4c7, 0 13px 20px rgba(195, 48, 117, .26);
+      filter: drop-shadow(0 11px 15px rgba(195, 48, 117, .2));
+      animation: heart-bob 3s ease-in-out infinite;
+    }
+
+    .art-cross::after {
+      position: absolute;
+      color: white;
+      content: "+";
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 2px 4px rgba(158, 33, 91, .35);
+    }
+
+    @keyframes heart-bob {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
     }
   </style>
 </head>
 <body>
-  <div class="hero-art" aria-label="Decorative healthcare illustration">
-    <span class="art-cross" aria-hidden="true">+</span>
+  <div class="hero-art" role="img" aria-label="Glossy pink heart with a medical plus">
+    <span class="art-cross" aria-hidden="true">♥</span>
   </div>
 </body>
 </html>

@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#fff1f7">
   <meta name="description" content="Explore healthcare careers, compare education timelines, and discover approximate U.S. salaries.">
   <title>Carepath — Find your place in healthcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -457,22 +460,30 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="game.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
   <header class="site-header page-shell">
     <a class="brand" href="#" aria-label="Carepath home">
-      <span class="brand-mark" aria-hidden="true">+</span>
+      <span class="brand-mark" aria-hidden="true">♥</span>
       carepath
     </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#careers"><span aria-hidden="true">♥</span> Explore</a>
+      <a href="#quiz"><span aria-hidden="true">♥</span> Career quiz</a>
+      <a href="#collection"><span aria-hidden="true">♥</span> Collection</a>
+    </nav>
     <span class="header-note">A clearer path to a healthcare career</span>
   </header>
 
   <main>
     <section class="hero page-shell" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">Your future, in focus</p>
-        <h1 id="hero-title">A career that<br>cares <em>back.</em></h1>
-        <p class="hero-copy">Healthcare has a place for every kind of curious. Find a path that fits your interests, your timeline, and the life you want to build.</p>
+        <p class="eyebrow pixel-label">♥ YOUR NEXT ADVENTURE ♥</p>
+        <h1 id="hero-title">Choose a path.<br><em>Care starts here.</em></h1>
+        <p class="hero-copy">Pick a healthcare career, explore what it takes, and collect a new discovery along the way.</p>
+        <a class="game-button start-button" href="#careers"><span aria-hidden="true">♥</span> START EXPLORING</a>
         <div class="stats" aria-label="Career collection summary">
           <div class="stat"><strong id="total-careers">18</strong><span>career paths</span></div>
           <span class="stat-divider" aria-hidden="true"></span>
@@ -482,7 +493,37 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <span class="art-cross">+</span>
+        <span class="jelly-bubble bubble-one">♥</span>
+        <span class="jelly-bubble bubble-two">♥</span>
+        <span class="pixel-sparkle sparkle-one">♥</span>
+        <span class="pixel-sparkle sparkle-two">♥</span>
+        <span class="art-cross"><span class="heart-gloss">♥</span><span class="heart-medical-plus">+</span></span>
+      </div>
+    </section>
+
+    <section class="quest-dashboard page-shell" aria-label="Your career exploration progress">
+      <div class="glass-panel progress-panel">
+        <div class="panel-topline">
+          <div>
+            <p class="pixel-label">PLAYER 01 · CAREER QUEST</p>
+            <h2>Explorer progress</h2>
+          </div>
+          <span class="score-chip"><span aria-hidden="true">♥</span> <strong id="explored-count">0</strong><span> / 18</span></span>
+        </div>
+        <div class="progress-track" id="exploration-progress" role="progressbar" aria-label="Careers explored" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0">
+          <span class="progress-fill"></span>
+        </div>
+        <p class="panel-hint">Open a career card to add it to your discoveries.</p>
+      </div>
+      <div class="glass-panel collection-panel" id="collection">
+        <div class="panel-topline">
+          <div>
+            <p class="pixel-label">PIXEL COLLECTION</p>
+            <h2>Category badges</h2>
+          </div>
+          <span class="collection-heart" aria-hidden="true">♥</span>
+        </div>
+        <div class="achievement-list" id="achievement-list" aria-live="polite"></div>
       </div>
     </section>
 
@@ -490,298 +531,83 @@
       <div class="page-shell">
         <div class="section-heading">
           <div>
-            <h2 id="careers-title">Explore the possibilities</h2>
-            <p>Compare what you’ll study and what you could earn.</p>
+            <p class="pixel-label">SELECT YOUR CHARACTER</p>
+            <h2 id="careers-title">Choose a career path</h2>
+            <p>Open a card to discover the role and add it to your collection.</p>
           </div>
           <span class="results-count" id="results-count" aria-live="polite">18 paths</span>
         </div>
 
         <div class="toolbar">
           <label class="search-wrap">
-            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="search-icon" aria-hidden="true">♥</span>
             <span class="sr-only">Search healthcare careers</span>
             <input class="search-input" id="career-search" type="search" placeholder="Search careers or interests…" autocomplete="off">
           </label>
           <div class="filter-group" role="group" aria-label="Filter by education time">
             <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All paths</button>
-            <button class="filter-button" type="button" data-filter="short" aria-pressed="false">2–4 years</button>
+            <button class="filter-button favorites-filter" type="button" data-filter="favorites" aria-pressed="false">♥ Favorites <span id="favorite-count">0</span></button>
+            <button class="filter-button" type="button" data-filter="short" aria-pressed="false">1–4 years</button>
             <button class="filter-button" type="button" data-filter="medium" aria-pressed="false">5–8 years</button>
             <button class="filter-button" type="button" data-filter="long" aria-pressed="false">9+ years</button>
           </div>
         </div>
+        <p class="favorites-note" id="favorites-note" role="status" hidden></p>
+        <div class="category-filters" id="category-filters" role="group" aria-label="Filter by career category"></div>
 
         <div class="career-grid" id="career-grid" aria-live="polite"></div>
         <p class="fine-print"><strong>A note on the numbers:</strong> Education time is a typical estimate after high school and can vary by program, prerequisites, and location. U.S. salary figures are approximate annual ranges based on recent national labor-market data; actual pay varies with experience, specialty, employer, and region. They are for exploration, not a guarantee or financial advice.</p>
       </div>
     </section>
+
+    <section class="quiz-section page-shell" id="quiz" aria-labelledby="quiz-title">
+      <div class="glass-panel quiz-panel">
+        <div class="quiz-heading">
+          <div>
+            <p class="pixel-label">BONUS ROUND · FIND YOUR FIT</p>
+            <h2 id="quiz-title">Take the career quest</h2>
+            <p>Choose what matters to you. We’ll find careers that fit your goals.</p>
+          </div>
+          <span class="quiz-star" aria-hidden="true">♥</span>
+        </div>
+        <form class="quiz-form" id="career-quiz">
+          <label>
+            <span>What field interests you?</span>
+            <select id="quiz-interest" name="interest">
+              <option value="any">Surprise me</option>
+            </select>
+          </label>
+          <label>
+            <span>Minimum salary goal</span>
+            <select id="quiz-salary" name="salary">
+              <option value="0">Any estimate</option>
+              <option value="60000">$60,000+</option>
+              <option value="80000">$80,000+</option>
+              <option value="100000">$100,000+</option>
+              <option value="130000">$130,000+</option>
+            </select>
+          </label>
+          <label>
+            <span>Maximum study time</span>
+            <select id="quiz-education" name="education">
+              <option value="15">Any length</option>
+              <option value="4">4 years</option>
+              <option value="8">8 years</option>
+              <option value="12">12 years</option>
+            </select>
+          </label>
+          <button class="game-button" type="submit"><span aria-hidden="true">♥</span> FIND MY MATCH</button>
+        </form>
+        <div class="quiz-results" id="quiz-results" aria-live="polite"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="page-shell">Carepath · Explore with curiosity. Choose with confidence.</div>
+    <div class="page-shell"><span class="pixel-label">CAREPATH ARCADE</span> · Explore with curiosity. Choose with confidence.</div>
   </footer>
+  <div class="jelly-cursor" id="jelly-cursor" aria-hidden="true"><span></span></div>
 
-  <script>
-    const careers = [
-      {
-        title: "Registered Nurse",
-        category: "Nursing",
-        icon: "♡",
-        iconColor: "icon-peach",
-        description: "Care for patients directly, coordinate treatment, and work with a team in hospitals, clinics, and communities.",
-        education: "2–4 years",
-        salary: "$70k–$110k",
-        years: 2,
-        keywords: "people patient bedside care hospital compassion"
-      },
-      {
-        title: "Physician Assistant",
-        category: "Clinical care",
-        icon: "✚",
-        iconColor: "icon-mint",
-        description: "Examine patients, diagnose conditions, and help develop treatment plans alongside physicians.",
-        education: "6–7 years",
-        salary: "$110k–$160k",
-        years: 6,
-        keywords: "diagnosis teamwork medicine patients"
-      },
-      {
-        title: "Nurse Practitioner",
-        category: "Nursing",
-        icon: "✳",
-        iconColor: "icon-lavender",
-        description: "Provide advanced care, assess health concerns, and in many states prescribe medication.",
-        education: "6–8 years",
-        salary: "$100k–$160k",
-        years: 6,
-        keywords: "primary care nursing diagnosis prescribe"
-      },
-      {
-        title: "Physician",
-        category: "Medicine",
-        icon: "✚",
-        iconColor: "icon-yellow",
-        description: "Diagnose and treat illness, guide patient care, and pursue a specialty such as family medicine or surgery.",
-        education: "11–15 years",
-        salary: "$180k–$350k+",
-        years: 11,
-        keywords: "doctor specialist surgery research diagnosis"
-      },
-      {
-        title: "Physical Therapist",
-        category: "Rehabilitation",
-        icon: "↗",
-        iconColor: "icon-peach",
-        description: "Help people regain movement, manage pain, and build strength after injury or illness.",
-        education: "7 years",
-        salary: "$75k–$120k",
-        years: 7,
-        keywords: "movement exercise sports recovery mobility"
-      },
-      {
-        title: "Pharmacist",
-        category: "Pharmacy",
-        icon: "✣",
-        iconColor: "icon-mint",
-        description: "Make medication safer by advising patients and care teams on prescriptions and treatment.",
-        education: "6–8 years",
-        salary: "$110k–$160k",
-        years: 6,
-        keywords: "medicine chemistry prescriptions medication"
-      },
-      {
-        title: "Dentist",
-        category: "Dental care",
-        icon: "⌣",
-        iconColor: "icon-yellow",
-        description: "Protect oral health through preventive care, diagnosis, and treatments for teeth and gums.",
-        education: "8 years",
-        salary: "$130k–$220k+",
-        years: 8,
-        keywords: "teeth oral health hands-on science"
-      },
-      {
-        title: "Clinical Psychologist",
-        category: "Mental health",
-        icon: "◎",
-        iconColor: "icon-lavender",
-        description: "Support mental health through psychological assessment, therapy, and evidence-based care.",
-        education: "8–12 years",
-        salary: "$70k–$130k",
-        years: 8,
-        keywords: "therapy listening behavior counseling mental"
-      },
-      {
-        title: "Medical Laboratory Scientist",
-        category: "Diagnostics",
-        icon: "⌬",
-        iconColor: "icon-mint",
-        description: "Analyze blood, tissue, and other samples to help care teams detect and understand disease.",
-        education: "4 years",
-        salary: "$60k–$100k",
-        years: 4,
-        keywords: "lab science biology samples testing research"
-      },
-      {
-        title: "Occupational Therapist",
-        category: "Rehabilitation",
-        icon: "↗",
-        iconColor: "icon-peach",
-        description: "Help people build skills for everyday life after an injury, illness, or change in ability.",
-        education: "6–7 years",
-        salary: "$70k–$110k",
-        years: 6,
-        keywords: "daily living independence recovery hands-on"
-      },
-      {
-        title: "Radiologic Technologist",
-        category: "Diagnostics",
-        icon: "◎",
-        iconColor: "icon-lavender",
-        description: "Use imaging equipment such as X-ray machines to help clinicians diagnose injuries and illness.",
-        education: "2–4 years",
-        salary: "$55k–$90k",
-        years: 2,
-        keywords: "x-ray imaging technology anatomy"
-      },
-      {
-        title: "Respiratory Therapist",
-        category: "Clinical care",
-        icon: "♡",
-        iconColor: "icon-mint",
-        description: "Care for people with breathing problems and help manage respiratory treatments and equipment.",
-        education: "2–4 years",
-        salary: "$60k–$100k",
-        years: 2,
-        keywords: "lungs breathing hospital patient care"
-      },
-      {
-        title: "Diagnostic Medical Sonographer",
-        category: "Diagnostics",
-        icon: "⌬",
-        iconColor: "icon-yellow",
-        description: "Use ultrasound equipment to create images that help care teams assess health conditions.",
-        education: "2–4 years",
-        salary: "$65k–$105k",
-        years: 2,
-        keywords: "ultrasound imaging technology pregnancy"
-      },
-      {
-        title: "Speech-Language Pathologist",
-        category: "Rehabilitation",
-        icon: "◖",
-        iconColor: "icon-lavender",
-        description: "Help people improve communication and swallowing through evaluation and personalized therapy.",
-        education: "6–7 years",
-        salary: "$65k–$110k",
-        years: 6,
-        keywords: "speech language communication therapy children"
-      },
-      {
-        title: "Registered Dietitian",
-        category: "Nutrition",
-        icon: "✳",
-        iconColor: "icon-mint",
-        description: "Use nutrition science to help people make food choices that support their health and goals.",
-        education: "4–5 years",
-        salary: "$60k–$100k",
-        years: 4,
-        keywords: "food nutrition health science wellness"
-      },
-      {
-        title: "Optometrist",
-        category: "Vision care",
-        icon: "◎",
-        iconColor: "icon-peach",
-        description: "Check vision, diagnose common eye conditions, and prescribe glasses or contact lenses.",
-        education: "8 years",
-        salary: "$110k–$180k",
-        years: 8,
-        keywords: "eyes vision glasses optometry"
-      },
-      {
-        title: "Paramedic",
-        category: "Emergency care",
-        icon: "✚",
-        iconColor: "icon-yellow",
-        description: "Provide urgent medical care and transport patients as part of an emergency response team.",
-        education: "1–2 years",
-        salary: "$40k–$75k",
-        years: 1,
-        keywords: "ambulance emergency first responder fast-paced"
-      },
-      {
-        title: "Medical Assistant",
-        category: "Clinical care",
-        icon: "♡",
-        iconColor: "icon-peach",
-        description: "Support clinic visits by helping with routine patient care and day-to-day medical office tasks.",
-        education: "1–2 years",
-        salary: "$35k–$55k",
-        years: 1,
-        keywords: "clinic entry-level patient office"
-      }
-    ];
 
-    const grid = document.querySelector("#career-grid");
-    const searchInput = document.querySelector("#career-search");
-    const filterButtons = [...document.querySelectorAll(".filter-button")];
-    const resultsCount = document.querySelector("#results-count");
-    let activeFilter = "all";
-
-    function matchesFilter(career) {
-      if (activeFilter === "short") return career.years <= 4;
-      if (activeFilter === "medium") return career.years >= 5 && career.years <= 8;
-      if (activeFilter === "long") return career.years >= 9;
-      return true;
-    }
-
-    function renderCareers() {
-      const query = searchInput.value.trim().toLowerCase();
-      const visibleCareers = careers.filter((career) => {
-        const searchableText = `${career.title} ${career.category} ${career.description} ${career.keywords}`.toLowerCase();
-        return matchesFilter(career) && searchableText.includes(query);
-      });
-
-      resultsCount.textContent = `${visibleCareers.length} ${visibleCareers.length === 1 ? "path" : "paths"}`;
-
-      if (visibleCareers.length === 0) {
-        grid.innerHTML = '<div class="empty-state"><strong>No paths found just yet.</strong>Try a different search or choose another time range.</div>';
-        return;
-      }
-
-      grid.innerHTML = visibleCareers.map((career) => `
-        <article class="career-card">
-          <div class="card-top">
-            <span class="career-icon ${career.iconColor}" aria-hidden="true">${career.icon}</span>
-            <span class="category">${career.category}</span>
-          </div>
-          <h3>${career.title}</h3>
-          <p>${career.description}</p>
-          <div class="card-metrics">
-            <div class="metric">
-              <span class="metric-label">Education</span>
-              <span class="metric-value">${career.education}</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Est. U.S. salary / yr</span>
-              <span class="metric-value salary">${career.salary}</span>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    searchInput.addEventListener("input", renderCareers);
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        activeFilter = button.dataset.filter;
-        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-        renderCareers();
-      });
-    });
-
-    document.querySelector("#total-careers").textContent = careers.length;
-    renderCareers();
-  </script>
 </body>
 </html>
